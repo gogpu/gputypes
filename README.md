@@ -6,6 +6,8 @@
 
 WebGPU type definitions for the [gogpu](https://github.com/gogpu) ecosystem.
 
+**Requirements:** Go 1.27 or newer
+
 ## Overview
 
 `gputypes` provides all WebGPU enums, structs, and constants as pure Go types with **zero dependencies**. It serves as the **single source of truth** for WebGPU types across the entire ecosystem.
@@ -15,8 +17,6 @@ WebGPU type definitions for the [gogpu](https://github.com/gogpu) ecosystem.
 ```bash
 go get github.com/gogpu/gputypes
 ```
-
-**Requires:** Go 1.27+
 
 ## Why gputypes?
 

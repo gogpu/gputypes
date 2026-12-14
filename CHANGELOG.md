@@ -6,8 +6,8 @@ All notable changes to gputypes will be documented in this file.
 
 ### Changed
 
-- Raise the Go floor to 1.27: Go 1.25 is out of support since 1.27 shipped, 1.26 leaves the support
-  window when 1.28 ships (~Feb 2027), and one supported version keeps the CI matrix honest.
+- Requires Go 1.27 or newer (was Go 1.25). Go 1.25 is out of support since 1.27 shipped, 1.26 leaves the
+  support window when 1.28 ships (~Feb 2027), and one supported version keeps the CI matrix honest.
 
 ## [v0.9.2] - 2026-11-22
 
