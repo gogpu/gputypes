@@ -4,7 +4,7 @@ Thank you for your interest in contributing!
 
 ## Requirements
 
-- **Go 1.25+**
+- **Go 1.27+**
 - **golangci-lint** for code quality
 
 ## Quick Start

@@ -16,7 +16,7 @@ WebGPU type definitions for the [gogpu](https://github.com/gogpu) ecosystem.
 go get github.com/gogpu/gputypes
 ```
 
-**Requires:** Go 1.25+
+**Requires:** Go 1.27+
 
 ## Why gputypes?
 
