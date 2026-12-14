@@ -1,8 +1,8 @@
 # Roadmap
 
-## Current: v0.9.0
+## Current: v0.9.3
 
-The software backend enters the set: `BackendSoftware` and `BackendsSoftware`, with `Backends` widened to 32 bits.
+The Go floor is 1.27: Go 1.25 is out of support since 1.27 shipped, and one supported version keeps the CI matrix honest.
 
 ## Next (before v1.0)
 
@@ -10,6 +10,15 @@ The software backend enters the set: `BackendSoftware` and `BackendsSoftware`, w
 - `Features` width and shape settled before the v1.0 freeze
 
 ## Released
+
+### v0.9.3 (2026-12-14)
+- Go floor raised to 1.27: go.mod, one supported version in CI with `GOTOOLCHAIN: local`, README and CONTRIBUTING requirements
+
+### v0.9.2 (2026-11-22)
+- `AdapterIdentity`: `DeviceUUID`, `PCIBusID`, `AdapterLUID` and `MetalRegistryID` next to `AdapterInfo`, with per-identifier lifetime promises
+
+### v0.9.1 (2026-11-15)
+- `DefaultInstanceDescriptor().Backends` is `BackendsAll`: the hardware backends, GL included; software stays explicit-only
 
 ### v0.9.0 (2026-11-15)
 - `BackendSoftware = 6` and `BackendsSoftware = 1 << 6 = 64`: the Pure Go software renderer in the backend set, outside `BackendsAll` (selected explicitly)
