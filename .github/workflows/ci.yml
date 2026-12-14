@@ -1,7 +1,7 @@
 name: CI
 
 # GitHub Flow: main is always releasable; work happens in short-lived branches via PRs.
-# Go: one supported release (1.27); for libraries the go.mod minimum test runs the same line.
+# Go: stable runs the test suite; test-minimum tests the go.mod floor; README parity via the shared action.
 # The ruleset requires ONE check, the "Test" gate at the end: jobs and the matrix can change
 # without touching the ruleset. A new required job goes into the gate's `needs`.
 # Tool versions are pinned and bumped on purpose (SKILL.md § Versions): an unpinned tool
@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        go-version: ['1.27']
+        go-version: [stable]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -48,27 +48,24 @@ jobs:
         shell: bash
         run: go test -race -count=1 -coverprofile=coverage.txt -covermode=atomic ./...
       - name: Upload coverage
-        if: matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
+        if: matrix.os == 'ubuntu-latest' && matrix.go-version == 'stable'
         uses: codecov/codecov-action@v7
         continue-on-error: true
         with:
           use_oidc: true
           files: ./coverage.txt
 
-  # Libraries: the go.mod `go` line is a promise to every importer, and this machine never
-  # tests it (it builds with GOTOOLCHAIN >= go1.27.3). Read from the `go` line, not with
-  # go-version-file: setup-go prefers a `toolchain` line when one exists.
+  # Libraries: the go.mod `go` line is a promise to every importer; this job tests that
+  # exact floor with GOTOOLCHAIN: local (the standard's test-minimum).
   # Programs (CLI, service): delete this job and its entry in the gate's `needs`.
   test-minimum:
     name: Test - ubuntu-latest - Go minimum
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - id: gomod
-        run: echo "go=$(awk '$1 == "go" { print $2; exit }' go.mod)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-go@v7
         with:
-          go-version: ${{ steps.gomod.outputs.go }}
+          go-version-file: go.mod
           cache: true
       - run: go version
       - run: go test -count=1 ./...
@@ -145,13 +142,21 @@ jobs:
         with:
           go-version-input: stable
 
+  # go.mod and the README's one requirements line must agree (shared action).
+  readme-parity:
+    name: README parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/check-go-version-statement
+
   # The one required check. `if: always()` and the explicit result check matter: a job that
   # is skipped (for example because a job it needs failed) counts as passed for a required
   # check, so a gate without them can let a red PR through.
   gate:
     name: Test
     if: always()
-    needs: [test, test-minimum, build-386, lint, formatting]
+    needs: [test, test-minimum, readme-parity, build-386, lint, formatting]
     runs-on: ubuntu-latest
     steps:
       - name: Every required job succeeded
