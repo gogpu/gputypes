@@ -137,9 +137,16 @@ type AdapterInfo struct {
 	DeviceID uint32
 	// DeviceType indicates the type of GPU (discrete, integrated, etc.).
 	DeviceType DeviceType
-	// Driver is the driver version string.
+	// Driver is the driver name reported by the backend (e.g., "NVIDIA" or
+	// "Intel open-source Mesa driver" on Vulkan, "DirectX 12" on DX12, "Metal"
+	// on Metal), or a backend-specific driver string where the API has no
+	// separate name (the GL_VERSION string on OpenGL). Use Backend to identify
+	// the graphics API.
 	Driver string
-	// DriverInfo is additional driver information.
+	// DriverInfo is additional driver information reported by the backend,
+	// typically the driver version (e.g., "620.73.04" or "Mesa 26.2.8
+	// (LLVM 22.1.8)" on Vulkan, the feature level on DX12, the OpenGL version
+	// on GL).
 	DriverInfo string
 	// Backend is the graphics API backend in use.
 	Backend Backend
